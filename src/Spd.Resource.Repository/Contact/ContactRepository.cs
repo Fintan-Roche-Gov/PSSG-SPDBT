@@ -124,6 +124,11 @@ internal class ContactRepository : IContactRepository
             _logger.LogError($"Merge contacts cannot find at least one of the contact");
             throw new ArgumentException("cannot find contact for merging");
         }
+        if(newContact == oldContact)
+        {
+            _logger.LogError($"Merge contacts failed. License already belongs to contact.");
+            throw new ApiException(System.Net.HttpStatusCode.InternalServerError, "License already belongs to contact.");
+        }
 
         OrganizationRequest request = new Spd_MergeContactsRequest
         {
